@@ -173,10 +173,10 @@ function downloadFile(fileName: string, content: string, mimeType: string) {
 
 function App() {
   const [appName, setAppName] = useState('Store Listing Studio')
-  const [category, setCategory] = useState('Developer Tools')
-  const [audience, setAudience] = useState('独立开发者、小团队、ISV')
+  const category = 'Developer Tools'
+  const audience = '独立开发者、小团队、ISV'
   const [summary, setSummary] = useState(
-    '自动生成 Microsoft Store 所需的营销视觉素材、卖点文案与 listing 数据。',
+    '帮助开发者快速生成 Microsoft Store 所需的卖点文案、搜索词和多语言 listing 草稿。',
   )
   const [locales, setLocales] = useState('en-US, zh-CN, ja-JP')
   const [screenshots, setScreenshots] = useState<UploadedShot[]>([])
@@ -356,7 +356,7 @@ function App() {
           <span className="eyebrow">Clone of Store Listing Generator</span>
           <h1>把 Microsoft Store 上架工作流接上真实 DeepSeek 模型</h1>
           <p className="hero-text">
-            当前版本通过本地代理安全调用 DeepSeek，浏览器不会直接暴露 API Key。你可以继续输入应用资料，点击“生成完整草稿”，拿到真实模型产出的商店文案。
+            当前版本通过本地代理安全调用 DeepSeek，浏览器不会直接暴露 API Key。现在先走快速模式，只填最少信息就能测试真实模型生成效果。
           </p>
           <div className="hero-actions">
             <button className="primary-button" onClick={handleGenerate} disabled={isGenerating}>
@@ -423,10 +423,10 @@ function App() {
         <article className="panel">
           <div className="panel-header">
             <div>
-              <span className="panel-kicker">Input</span>
-              <h2>项目导入</h2>
+              <span className="panel-kicker">Quick Mode</span>
+              <h2>快速输入</h2>
             </div>
-            <span className="panel-meta">提交给 DeepSeek 的上下文</span>
+            <span className="panel-meta">只保留最少必要信息</span>
           </div>
           <div className="form-grid">
             <label>
@@ -434,21 +434,13 @@ function App() {
               <input value={appName} onChange={(event) => setAppName(event.target.value)} />
             </label>
             <label>
-              分类
-              <input value={category} onChange={(event) => setCategory(event.target.value)} />
-            </label>
-            <label>
-              目标用户
-              <input value={audience} onChange={(event) => setAudience(event.target.value)} />
-            </label>
-            <label>
               目标语言
               <input value={locales} onChange={(event) => setLocales(event.target.value)} />
             </label>
             <label className="full-span">
-              产品摘要
+              一句话介绍
               <textarea
-                rows={4}
+                rows={3}
                 value={summary}
                 onChange={(event) => setSummary(event.target.value)}
               />
@@ -456,7 +448,7 @@ function App() {
             <label className="full-span upload-box">
               上传产品截图
               <input type="file" accept="image/*" multiple onChange={handleShotUpload} />
-              <span>当前先把截图文件名作为提示词上下文传给模型，后续可以再接图像理解。</span>
+              <span>当前先上传你已有的截图做预览和提示词上下文；后续再接自动截图。</span>
             </label>
           </div>
         </article>
@@ -490,6 +482,10 @@ function App() {
                   ? `当前由 ${activeModel} 生成。`
                   : '当前展示的是本地模板兜底内容。'}
               </p>
+            </div>
+            <div>
+              <strong>快速模式策略</strong>
+              <p>分类和受众暂时走内置默认值，优先让你尽快测试生成质量。</p>
             </div>
           </div>
         </article>
@@ -615,7 +611,7 @@ function App() {
           <div className="export-stack">
             <div className="export-card">
               <strong>listing.csv</strong>
-              <p>包含标题、摘要、语种、搜索词等字段，可继续接 Partner Center 模板。</p>
+              <p>包含标题、摘要、语种、搜索词等字段，适合继续编辑或映射到 Partner Center 模板。</p>
               <button className="secondary-button" onClick={handleExportCsv}>
                 下载 CSV
               </button>
@@ -628,8 +624,8 @@ function App() {
               </button>
             </div>
             <div className="export-card muted-card">
-              <strong>下一步</strong>
-              <p>现在已接真实文案模型；如果你愿意，我下一步可以继续接图片理解和素材自动生成。</p>
+              <strong>当前导出边界</strong>
+              <p>现在导出的是 MVP 草稿格式，还不是可直接上传 Microsoft Store 的官方导入文件。</p>
             </div>
           </div>
         </article>
